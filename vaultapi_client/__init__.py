@@ -15,6 +15,11 @@ def commandline():
         "-V", "--version", action="store_true", help="Show version information"
     )
     parser.add_argument(
+        "--list",
+        action="store_true",
+        help="Boolean flag to list existing tables.",
+    )
+    parser.add_argument(
         "--get-secret",
         help="Retrieve a secret from Vault using the secret key, or leave it empty to get the entire table.",
     )
@@ -32,9 +37,14 @@ def commandline():
     if kwargs["version"]:
         print(f"VaultAPI Client: {version}")
         exit(0)
+    if kwargs["list"]:
+        for table in VaultAPIClient().list_tables():
+            print(table)
+        exit(0)
     if not kwargs["table"]:
         raise ValueError("table name must be provided")
     kwargs.pop("version", None)
+    kwargs.pop("list", None)
     env_writer = kwargs.pop("env", False)
     data = VaultAPIClient().decrypt(**kwargs)
     if env_writer:
