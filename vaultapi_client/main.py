@@ -100,11 +100,6 @@ class VaultAPIClient:
             dotenv_file: Dot env filename to store secrets in addition to env vars.
             timeout: Timeout for the request in seconds. Can be a float or a tuple (connect_timeout, read_timeout).
         """
-        if dotenv_file:
-            try:
-                assert os.path.isfile(dotenv_file)
-            except AssertionError:
-                raise FileNotFoundError(dotenv_file)
         secrets = self.get_table(table_name, timeout=timeout or self.timeout)
         for key, value in secrets.items():
             os.environ[key] = value
